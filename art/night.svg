@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs>
+ <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#10183e"/><stop offset=".55" stop-color="#454589"/><stop offset=".84" stop-color="#f07c8c"/><stop offset="1" stop-color="#ffb184"/></linearGradient>
+ <pattern id="windows" width="41" height="49" patternUnits="userSpaceOnUse"><path fill="#273053" d="M8 5h12v9H8zM23 5h12v9H23zM8 23h12v9H8z"/><path fill="#ffcb91" d="M23 23h12v8H23z"/></pattern>
+ <g id="shine"><path d="M-9 0-2 2 0 10 2 2 9 0 2-2 0-10-2-2Z" fill="#fffbce"/></g>
+ <g id="tower"><path fill="#110f2b" d="M0 0H90V360H0Z"/><path fill="url(#windows)" d="M0 10H83V350H0Z"/><path fill="#0e0e26" d="M9-20H41V1H9Z"/><path stroke="#14132d" stroke-width="4" d="M20 0V-80M13-74H29"/></g>
+</defs>
+<path d="M0 0H500V500H0Z" fill="url(#dawn)"/>
+<circle cx="335" cy="145" r="75" fill="#ffdc98"/>
+<path d="M238 164H500M156 172H500M100 197H370" stroke="#565397" stroke-width="4"/>
+<path fill="#fff5ca" d="M-15 246 226 76 231 76Z"/>
+<use href="#shine" x="231" y="76"/><use href="#shine" x="129" y="102"/><use href="#shine" x="411" y="54"/><use href="#shine" x="260" y="211"/><use href="#shine" x="52" y="154"/>
+<path fill="#46407b" d="M0 332H110V311H162V331H201V253H232V331H251V284H301V362H309V310H322V350H392V312H426V351H500V500H0Z"/>
+<use href="#tower" transform="translate(83 286) scale(.84)"/><use href="#tower" transform="translate(347 247) scale(.94)"/><use href="#tower" transform="translate(-32 214) scale(1.3)"/><use href="#tower" transform="translate(440 194) scale(1.1)"/><use href="#tower" transform="translate(248 364) scale(.8)"/>
+<g stroke="#100e28" fill="none"><path stroke-width="5" d="M-20 174Q123 368 515 258M-20 185Q124 380 515 269M0 93Q112 230 525 395"/><path stroke-width="10" d="M-10 406 514 475M38 412V500M162 426V500M332 451V500"/></g>
+<path d="M0 491 318 471 500 478V500H0Z" fill="#100e28"/>
+</svg>

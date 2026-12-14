@@ -1,0 +1,10 @@
+.playwright-mcp/
+.DS_Store
+node_modules/
+__pycache__/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*

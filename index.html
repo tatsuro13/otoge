@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d6d4ce" />
+    <title>OTOGE — Rhythm Machine</title>
+    <link rel="icon" href="art/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="accents.js"></script>
+    <script defer src="score.js"></script>
+    <script defer src="tracks.js"></script>
+    <script defer src="music/voices.js"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="display.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="metronome" viewBox="0 0 24 24">
+        <path
+          d="M15 9 13 3h-3L4 21h15l-2-7M11 17l9-13m-6.5 3L18 10"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2.3"
+        />
+      </symbol>
+      <symbol id="settings-icon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M4 2v20M12 2v20M20 2v20" />
+          <path stroke-width="5.8" d="M4 6v5M12 13v5M20 5v5" />
+        </g>
+      </symbol>
+      <symbol id="help-icon" viewBox="0 0 24 24">
+        <g stroke="currentColor" fill="none" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M9 9a3 2.7 0 1 1 4.4 2.3Q12 12 12 13v1m0 1.8v2" />
+        </g>
+      </symbol>
+      <symbol id="play-icon" viewBox="0 0 24 24"><path d="M4 2 22 12 4 22Z" /></symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M4 3h6v18H4zm10 0h6v18h-6z" /></symbol>
+      <symbol id="prev-icon" viewBox="0 0 24 24"><path d="M3 4h3v16H3zm17 0L7 12l13 8z" /></symbol>
+      <symbol id="next-icon" viewBox="0 0 24 24"><path d="M18 4h3v16h-3zM4 4l13 8-13 8z" /></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="2.6" d="m5 5 14 14M19 5 5 19" />
+      </symbol>
+    </svg>
+    <main class="device" aria-label="OTOGE リズムゲーム">
+      <div class="face" id="panel">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <section class="left" aria-label="選曲と難易度">
+          <header class="brand">
+            <h1><img src="art/mark.svg" alt="" />OTOGE</h1>
+            <div class="model"><span>RHYTHM MACHINE</span><b>RM–04</b></div>
+          </header>
+          <div class="track-control">
+            <div class="track-number">
+              <span>TRACK</span> <b id="track-index">01</b><span class="track-total"> / 03</span>
+            </div>
+            <button class="key skip" id="prev" aria-label="前の曲" title="前の曲 (←)">
+              <svg><use href="#prev-icon" /></svg>
+            </button>
+            <button class="key skip" id="next" aria-label="次の曲" title="次の曲 (→)">
+              <svg><use href="#next-icon" /></svg>
+            </button>
+          </div>
+          <button class="cover" id="cover" aria-label="曲一覧を開く" title="曲一覧">
+            <img id="jacket" alt="" src="art/summer.svg" />
+            <span class="library"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 5h18M3 12h18M3 19h18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                /></svg
+            ></span>
+          </button>
+          <div class="meta" aria-live="polite">
+            <h2 id="title">SUMMER TRIANGLE</h2>
+            <div class="details">
+              <span id="artist">しゃろう</span
+              ><span class="tempo"
+                ><svg><use href="#metronome" /></svg><b id="speed">175</b> BPM</span
+              >
+            </div>
+          </div>
+          <div class="level-control">
+            <h3 class="rule">DIFFICULTY</h3>
+            <div class="levels" role="group" aria-label="難易度">
+              <button class="key level" data-level="0" aria-pressed="false"><i></i>EASY</button>
+              <button class="key level" data-level="1" aria-pressed="true"><i></i>NORMAL</button>
+              <button class="key level" data-level="2" aria-pressed="false"><i></i>HARD</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="演奏エリア">
+          <div class="glass field">
+            <div class="transport">
+              <span class="status"><i></i><span id="state">READY</span></span>
+              <div class="timeline"><i id="progress"></i><span id="changes"></span></div>
+              <span id="next-part"></span>
+              <span class="timers"><span id="elapsed">0:00</span><span id="duration">2:08</span></span>
+            </div>
+            <div class="highway">
+              <canvas id="lanes" aria-label="ノーツが下の判定ラインに重なる瞬間にパッドをタップ"></canvas>
+              <div class="cue" id="cue" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="pads" role="group" aria-label="演奏パッド">
+            <button class="key pad orange" data-lane="0" aria-label="パッド D">
+              <small>01</small><i></i><b>D</b>
+            </button>
+            <button class="key pad" data-lane="1" aria-label="パッド F">
+              <small>02</small><i></i><b>F</b>
+            </button>
+            <button class="key pad" data-lane="2" aria-label="パッド J">
+              <small>03</small><i></i><b>J</b>
+            </button>
+            <button class="key pad orange" data-lane="3" aria-label="パッド K">
+              <small>04</small><i></i><b>K</b>
+            </button>
+          </div>
+        </section>
+
+        <section class="right" aria-label="スコアと操作">
+          <div class="glass monitor">
+            <div class="score-area">
+              <h3>SCORE <span class="equalizer" id="meter" aria-hidden="true"></span></h3>
+              <div class="digits" id="score" role="img" aria-label="0"></div>
+            </div>
+            <div class="combo-area">
+              <div>
+                <h3>COMBO</h3>
+                <div id="combo" class="digits" role="img" aria-label="0"></div>
+              </div>
+              <canvas id="buddy" width="27" height="24" aria-hidden="true"></canvas>
+            </div>
+            <div class="record"><span>BEST</span><strong id="best">0000000</strong></div>
+          </div>
+          <div class="mix">
+            <div class="dial">
+              <div class="dial-base">
+                <svg id="ticks" viewBox="0 0 120 120" aria-hidden="true"></svg>
+                <div
+                  id="knob"
+                  role="slider"
+                  aria-label="音量"
+                  tabindex="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="70"
+                  title="音量をドラッグで変更"
+                >
+                  <b></b>
+                </div>
+                <span class="minus">−</span><span class="plus">+</span>
+              </div>
+              <h3 id="volume-label">VOLUME</h3>
+            </div>
+            <div class="speaker" aria-hidden="true"></div>
+          </div>
+          <div class="utilities">
+            <button class="key dark" id="settings" aria-label="設定" title="設定">
+              <svg><use href="#settings-icon" /></svg><span>SETTINGS</span>
+            </button>
+            <button class="key dark" id="help" aria-label="遊び方" title="遊び方 (?)">
+              <svg><use href="#help-icon" /></svg><span>HOW TO</span>
+            </button>
+          </div>
+          <button class="key orange" id="start" aria-label="スタート">
+            <svg><use id="action-icon" href="#play-icon" /></svg><b id="action">START</b
+            ><small>SPACE</small>
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="閉じる">
+          <svg><use href="#close-icon" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <template id="instructions">
+      <div class="guide">
+        <p>
+          <b>01</b
+          ><span
+            >曲と難易度を選び、<strong>START</strong>
+            かスペースキーで演奏開始。選曲中にパッドを叩くと、選んだ曲の音を試せます。</span
+          >
+        </p>
+        <p>
+          <b>02</b
+          ><span
+            >ノーツが下のオレンジの線に重なったら、左から
+            <strong>D・F・J・K</strong>
+            を押します。画面のパッドやレーンでも演奏できます。上の表示とパッドの楽器名が曲に合わせて切り替わります。</span
+          >
+        </p>
+        <p>
+          <b>03</b
+          ><span
+            ><strong>MELODY</strong> はメロディを一音ずつ演奏。<strong>DRUMS</strong> は左からキック、スネア、ハイハット、クラップ。<strong>MIX</strong> は左の2つでドラム、右の2つでメロディを担当します。</span
+          >
+        </p>
+        <p>
+          <b>04</b
+          ><span
+            >金色のノーツはドラム。縞模様は長押し、横並びは同時押しです。判定は
+            <strong>PERFECT / GREAT / GOOD / MISS</strong>
+            の4段階。ミスせずにつなぐとコンボが増え、10、25、50コンボと、以降50ごとにボーナス演出が出ます。</span
+          >
+        </p>
+        <p>
+          <b>05</b
+          ><span
+            >スペースキーで一時停止・再開。音と判定がずれるときは
+            <strong>SETTINGS</strong> で調整できます。</span
+          >
+        </p>
+      </div>
+      <button class="key dialog-button" data-open="credits">楽曲クレジット・利用条件</button>
+    </template>
+    <template id="preferences">
+      <div class="preferences">
+        <label
+          >音量<output for="vol"></output><input type="range" id="vol" min="0" max="100" step="1"
+        /></label>
+        <label
+          >演奏音量<output for="melody"></output
+          ><input type="range" id="melody" min="0" max="100" step="1"
+        /></label>
+        <p>自分で鳴らすドラムとメロディの音量です。</p>
+        <div class="voice-picker" role="group" aria-labelledby="voice-title">
+          <span id="voice-title">メロディの音色</span>
+          <div>
+            <button class="key dialog-button" data-voice="guitar">ギター</button>
+            <button class="key dialog-button" data-voice="piano">ピアノ</button>
+            <button class="key dialog-button" data-voice="harp">ハープ</button>
+          </div>
+          <p>押して試聴。音色は曲ごとに保存されます。</p>
+        </div>
+        <label
+          >ノーツ速度<output for="scroll"></output
+          ><input type="range" id="scroll" min="0.6" max="1.8" step="0.1"
+        /></label>
+        <label
+          >判定タイミング<output for="offset"></output
+          ><input type="range" id="offset" min="-250" max="250" step="5"
+        /></label>
+        <p>＋ で判定とノーツ表示を遅らせます。打鍵音が遅れる場合は、内蔵スピーカーや有線イヤホンをお試しください。</p>
+        <label>エフェクトを控えめにする<input type="checkbox" id="reduce" /></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="key dialog-button" id="reset">初期設定に戻す</button
+        ><button class="key dialog-button orange" data-close>完了</button>
+      </div>
+    </template>
+  </body>
+</html>

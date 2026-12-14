@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2.1" fill="#01899e"/></pattern>
+ <path id="wedge" fill="#ffb112" d="M5 8 82 12Q116 13 70 67Q60 75 49 64Z"/>
+ <g id="fruit"><circle r="115" fill="#ffdd13"/><circle r="102" fill="#fffad7"/><use href="#wedge"/><use href="#wedge" transform="rotate(45)"/><use href="#wedge" transform="rotate(90)"/><use href="#wedge" transform="rotate(135)"/><use href="#wedge" transform="rotate(180)"/><use href="#wedge" transform="rotate(225)"/><use href="#wedge" transform="rotate(270)"/><use href="#wedge" transform="rotate(315)"/></g>
+ <path id="pop" d="M0-28Q1-2 22 0Q1 2 0 28Q-1 2-22 0Q-1-2 0-28Z" fill="#fff"/>
+</defs>
+<rect width="500" height="500" fill="#67dae1"/><path fill="#0696b3" d="M0 0H500L0 500Z"/><path fill="url(#dots)" d="M0 0H500L0 500Z"/>
+<use href="#fruit" transform="translate(433 428) rotate(18)"/><use href="#fruit" transform="translate(65 57) rotate(-22) scale(.9)"/>
+<g transform="translate(238 252) rotate(16)"><rect x="-115" y="-180" width="243" height="386" rx="56" fill="#00677f"/>
+<rect x="-111" y="-184" width="222" height="370" rx="46" fill="#ffda23"/>
+<rect x="-97" y="-193" width="194" height="17" rx="7" fill="#fffde3"/>
+<rect x="-92" y="177" width="185" height="15" rx="6" fill="#fffde3"/>
+<path fill="#fffbe2" d="M-111-55 111-129V25L-111 99Z"/>
+<path fill="#ff6837" d="M-111-55 111-129V-111L-111-37ZM-111 82 111 8V25L-111 99Z"/>
+<g transform="translate(0 -13) rotate(-33) scale(.69)"><use href="#fruit"/><path fill="#00896e" d="M0-100Q-37-180-117-132Q-75-69 0-100ZM0-100Q12-145 56-133Q43-95 0-100Z"/></g>
+<path d="M-82-149V123" stroke="white" stroke-width="19" opacity=".42"/><path d="M83-145V138" stroke="#ff9b13" stroke-width="29" opacity=".4"/>
+<path d="M-40 117H40M-49 131H49M-23 145H23" stroke="#007484" stroke-width="6"/>
+</g>
+<g fill="none" stroke="#fffde7" stroke-width="5"><circle cx="64" cy="262" r="23"/><circle cx="28" cy="322" r="11"/><circle cx="407" cy="56" r="29"/><circle cx="466" cy="110" r="9"/><circle cx="421" cy="255" r="15"/><circle cx="75" cy="444" r="32"/></g>
+<use href="#pop" x="90" y="344"/><use href="#pop" x="391" y="174"/><use href="#pop" x="310" y="419"/>
+</svg>
